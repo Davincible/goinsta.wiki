@@ -12,6 +12,7 @@ import "github.com/Davincible/goinsta"
 
 func main() {  
   insta := goinsta.New("<username>", "<password>")
+
   ...
 }
 ```
@@ -46,4 +47,32 @@ Locations *LocationInstance
 Challenge *Challenge
 // TwoFactorInfo enabled 2FA
 TwoFactorInfo *TwoFactorInfo
+```
+
+With the Instagram instance created, valid authentication headers need to be fetched by logging in.
+```go
+...
+
+err := insta.Login()
+if err != nil {
+  ...
+}
+```
+
+The `Instagram.Login` method will perform a sequence of calls imitating an app login. It will automatically fetch the first few posts on your timeline, stories, and discover page. After calling `insta.Login()`, you can access the first timeline posts by calling `insta.Timeline`
+
+```go
+...
+
+// All currently fetched timeline posts
+posts := insta.Timeline.Items
+
+// Slice of all currently fetched story groups (a group represents one user, one user can have multiple story items)
+stories := insta.Timeline.Tray.Stories
+
+// Like the first post
+posts[0].Like()
+
+// Select the first user in the tray, and reply to their first story
+stories[0].Items[0].Reply("Happy Birthday!")
 ```
