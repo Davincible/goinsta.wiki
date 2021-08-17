@@ -62,8 +62,27 @@ The media struct also provides various methods that are useful for most media it
 
 ```go
 // Double tap that post
-post.Like()
+err := post.Like()
 
-// Discolse your admiration
-post.Comment("Absolutely fabulous :100:")
+// Undo that mistake
+err := post.Unlike()
+
+// Disclose your admiration
+err := post.Comment("Absolutely fabulous!")
+
+// Get rid of that shame
+err := post.Delete()
+
+// Collect all that thirst
+tags := post.Hashtags()
+
+// Fetch list of fanboys
+err := post.SyncLikers()
+
+// Save it to a secret folder
+// Folders can be created automagically, if file name is "", default name will be used
+// Downloads will always be in the best possible quality
+picPath, vidPath, err := post.Download(folderName, fileName)
 ```
+
+For 
