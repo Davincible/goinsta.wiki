@@ -40,5 +40,15 @@ for i:=0; tl.Next(); i++ {
 if err := tl.Error(); err != nil && err != ErrNoMore {
     ...
 }
+```
 
+To fetch all items, you can leave out the index check. Be careful with this though, as if the resource you are paginating is practically never-ending you will get up making a massive amount of requests in a short amount of time, resulting in a temporary HTTP status 429 (too many requests), and risk your account getting flagged or even blocked. This can be useful if you want to fetch all user posts for example. It is also a good idea to implement a (random) sleep timer in the loop, `time.Sleep(3 * time.Second)`.
+```go
+
+for tl.Next() {
+    fmt.Println("Fetched %d posts in last request", len(tl.NumResults))
+}
+if err := tl.Error(); err != nil && err != ErrNoMore {
+    ...
+}
 ```
