@@ -53,3 +53,17 @@ if err := tl.Error(); err != nil && err != ErrNoMore {
     ...
 }
 ```
+
+### Media
+
+All media items, whether a timeline photo, video, story or IGTV, are all stored in the `Item` struct. This is aimed to a one size fits all solution as much as possible. As such, not all fields will be populated with every media item. You can check which fields are relevant for you by printing out the entire struct `fmt.Printf("%+v\n", item)`, and reading through the struct.
+
+The media struct also provides various methods that are useful for most media items.
+
+```go
+// Double tap that post
+post.Like()
+
+// Discolse your admiration
+post.Comment("Absolutely fabulous :100:")
+```
