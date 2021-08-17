@@ -42,7 +42,8 @@ if err := tl.Error(); err != nil && err != ErrNoMore {
 }
 ```
 
-To fetch all items, you can leave out the index check. Be careful with this though, as if the resource you are paginating is practically never-ending you will get up making a massive amount of requests in a short amount of time, resulting in a temporary HTTP status 429 (too many requests), and risk your account getting flagged or even blocked. This can be useful if you want to fetch all user posts for example. It is also a good idea to implement a (random) sleep timer in the loop, `time.Sleep(3 * time.Second)`.
+To fetch all items, you can leave out the index check. Be careful with this though, as if the resource you are paginating is practically never-ending you will get up making a massive amount of requests in a short amount of time, resulting in a temporary HTTP status 429 (too many requests), and risk your account getting flagged or even blocked. This can be useful if you want to fetch all user posts for example. It is also a good idea to implement a sleep timer in the loop, e.g.  `time.Sleep(3 * time.Second)`.
+
 ```go
 
 for tl.Next() {
