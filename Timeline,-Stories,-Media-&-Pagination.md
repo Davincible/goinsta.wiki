@@ -85,4 +85,4 @@ err := post.SyncLikers()
 picPath, vidPath, err := post.Download(folderName, fileName)
 ```
 
-For 
+For all methods check go doc.
