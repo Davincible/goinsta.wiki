@@ -35,3 +35,5 @@ result, err := sb.SearchLocation("Bali")
 items := result.Places
 result.RegisterLocationClick(items[0].Location)
 ```
+
+If you want to search to visit a profile, it is best not to call a search method manually, but directly call `insta.VisitProfile(user)`
