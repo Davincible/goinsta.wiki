@@ -24,6 +24,9 @@ if err != nil {
 //                this to true. If you encounter problems please let me know and set it to false.
 //
 err := insta.SetProxy("127.0.0.1:8080", false, true)
+if err != nil {
+    log.Fatal(err)
+}
 
 // Optional
 err := insta.Account.Sync()
