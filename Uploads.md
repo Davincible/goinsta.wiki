@@ -105,6 +105,8 @@ for i := 0; i < 5; i++ {
     if err := resp.Body.Close(); err != nil {
         t.Fatal(err)
     }
+
+    // The bytes.Reader type can be very useful to provide an io.Reader interface
     buf := bytes.NewReader(bodyBytes)
     album = append(album, buf)
 }
@@ -141,4 +143,32 @@ item, err := insta.Upload(
 
 ### Story Video
 
-Video story uploads are the same as photo story uploads, except from the data contained in the `io.Reader`.
+Video story uploads are the same as photo story uploads, except from the data contained in the `io.Reader`. Instagram stories are hard cut at 15 seconds, but goinsta is able to upload a maximum of 20-second videos, of which the last 5 seconds would then be cut off. Therefore you won't have to worry if your video is slightly longer than 15 seconds, as the end will automatically be cut off.
+
+```go
+...
+
+// Upload Video
+item, err := insta.Upload(
+    &goinsta.UploadOptions{
+        File:     videoFile,
+        IsStory:  true,
+    },
+)
+```
+
+### Story Sequence
+
+If you want to post a single video longer than 15 seconds, the Instagram app would automatically cut it up in 15-second intervals. While goinsta is unable to split a video, it is able to upload already splitter videos as a single sequence. While the result is exactly the same as multiple singular story video uploads, the requests do look slightly different.
+
+```go
+...
+
+// Upload Video Sequence
+item, err := insta.Upload(
+    &goinsta.UploadOptions{
+        Album:    []io.Reader{vid1, vid2, vid3, vid4, vid5},
+        IsStory:  true,
+    },
+)
+```
