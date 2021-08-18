@@ -26,6 +26,27 @@ live := insta.Timeline.Tray.Broadcasts
 live := insta.Timeline.Broadcasts()
 ```
 
+While fetching more posts of the current feed will be discussed below, you can also check for new posts. In the app, this is called the `pull_to_refresh` (pulling up on the timeline), which will show you a new or updated timeline. 
+
+```go
+...
+
+err := insta.Timeline.Refresh()
+````
+
+By default, fetching more posts of any feed will append to the existing list of posts. The above method will clear the current list of posts, set the `pull_to_fefresh` flag, and fetch the first few items in the timeline. All of these can also be done manually if you for example wish to refresh without deleting the current items.
+
+```go
+func (tl *Timeline) Refresh() error {
+	tl.ClearPosts()
+	tl.SetPullRefresh()
+	if !tl.Next() {
+		return tl.err
+	}
+	return nil
+}
+``` 
+
 ### Pagination
 
 As with most feeds or collections in goinsta, pagination happens through the `Next()` method. The return type is a `bool`, true means the request was successful, and false means that either all items have been fetched, or an error occurred during the request. If an error occurred, it can be retrieved using the `Error()` method. If the err returned is `ErrNoMore`, the resource has been exhausted.
