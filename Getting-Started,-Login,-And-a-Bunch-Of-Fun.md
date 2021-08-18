@@ -101,5 +101,8 @@ encoded, err := insta.ExportAsBase64String()
 To subsequently import the config back into goinsta, you can use the `Import` counterpart of the method you used to export. By default, on every import goinsta will make one API call, fetch the user account info. This is useful if your account state changes in between runs (change of bio, name, profile pic etc.). If you want to import without making any API calls that is possible by passing `true` to any import function, this will set the `dontSync` flag to true, and use the account values stored in the config. This works best if you only plan on using an account with goinsta, and not manually.
 
 ```go
-insta, err := goinsta.Import(filepath)
+// Append true to skip initial sync
+insta, err := goinsta.Import(filepath, true)
 ```
+
+The `Instagram.Login` method will call the `Instagram.OpenApp` method to perform a post-login sequence, such as fetching the timeline posts, and unread DM's etc. The import method will not do this. After calling any import method, no media will be stored in the instance. It can be useful to manually call `Instagram.OpenApp` once a day or so, as it will also refresh some cookies. On the runs where you do not call the `OpenApp()` method, you will manually have to call the appropriate methods to fetch the media you need.  
