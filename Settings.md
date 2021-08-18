@@ -13,6 +13,7 @@ if err != nil {
     log.Fatal(err)
 }
 
+//
 // URL: the first param is the proxy URL
 //
 // INSECURE: the second argument dictates whether the SSL certificate has to be trusted or not. 
