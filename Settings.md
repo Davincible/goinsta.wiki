@@ -69,4 +69,10 @@ insta.SetDevice(
 	Chipset:          "exynos9820",
     },
 )
+
+insta.SetDeviceID("android-1923fjnma8123")
+insta.SetUUID("71cd1aec-e146-4380-8d60-d216127c7b4e")
+insta.SetPhoneID("fbf767a4-260a-490d-bcbb-ee7c9ed7c576")
+insta.SetFamilyID("8b13e7b3-28f7-4e05-9474-358c6602e3f8")
+insta.SetAdID("5b23a92b-3228-4cff-b6ab-3199f531f05b")
 ```
