@@ -49,11 +49,50 @@ The `Profiles` struct has three main methods
 user, err := insta.Profile.ByName("f1")
 
 // Directly fetch the User info related to an account by user ID
-// This methods should never really be used, but it is provided for the off-chance that you do only have an account ID
+// This methods should never really be used, but it is provided 
+//   for the off-chance that you do only have an account ID
 user, err := insta.Profiles.ByID("12345")
 
 // This will return a list of users that have been blocked by the currently logged in user
 blocked, err := insta.Profiles.Blocked()
 ```
 
+### User
+
+The `User` struct represents the account information belonging to a user. Basically everything about a user, except post media. The user struct is the general reference to any type of user in goinsta. E.g. posts, tags, comments, likes, all reference to a user, that performed the action, and they will always reference to a User struct instance. This is convenient, because the user struct implements various common methods. If you for example find a comment on a post, but want to visit the user profile that posted that comment, you can simply call `comment.User.VisitProfile()`, and in this way you can endlessly navigate from one user to another if needed.
+
+Common user methods include:
+
+```go
+// Same as insta.VisitProfile(), except it won't perform a search query, and directly visit the profile 
+func (user *User) VisitProfile() (*Profile, error)
+
+// To directly fetch post media, the methods below can be used. 
+// It is better however to use the VisitProfile() method and 
+//   subsequently further paginate if required.
+func (user *User) Feed(params ...interface{}) *FeedMedia
+func (user *User) Stories() (*StoryMedia, error)
+func (user *User) Highlights() ([]Reel, error)
+func (user *User) IGTV() (*IGTVChannel, error)
+func (user *User) IGTVSeries() ([]*IGTVChannel, error)
+
+func (user *User) Follow() error
+func (user *User) Unfollow() error
+func (user *User) Followers() *Users
+func (user *User) Following() *Users
+func (user *User) GetFeaturedAccounts() ([]*User, error)
+func (user *User) GetFriendship() (fr *Friendship, err error)
+func (user *User) Info(params ...interface{}) error
+func (user *User) SetInstagram(insta *Instagram)
+func (user *User) Sync(params ...interface{}) error
+func (user *User) Tags(minTimestamp []byte) (*FeedMedia, error)
+
+// Autoblock = true will automatically also block other accounts 
+//   created with the same email/phonenumber
+func (user *User) Block(autoBlock bool) error
+func (user *User) Unblock() error
+func (user *User) Mute(opt muteOption) error
+func (user *User) Unmute(opt muteOption) error
+
+``` 
 
