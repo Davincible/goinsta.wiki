@@ -188,6 +188,8 @@ item, err := insta.Upload(
 IGTV Videos do have some extra settings. Namely a title, and whether to display a preview on your feed or not.
 
 ```go
+...
+
 item, err := insta.Upload(
     &goinsta.UploadOptions{
         File:        bytes.NewReader(video),
