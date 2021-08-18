@@ -61,7 +61,7 @@ blocked, err := insta.Profiles.Blocked()
 
 The `User` struct represents the account information belonging to a user. Basically everything about a user, except post media. The user struct is the general reference to any type of user in goinsta. E.g. posts, tags, comments, likes, all reference to a user, that performed the action, and they will always reference to a User struct instance. This is convenient, because the user struct implements various common methods. If you for example find a comment on a post, but want to visit the user profile that posted that comment, you can simply call `comment.User.VisitProfile()`, and in this way you can endlessly navigate from one user to another if needed.
 
-Common user methods include:
+A list of all User methods:
 
 ```go
 // Same as insta.VisitProfile(), except it won't perform a search query, and directly visit the profile 
