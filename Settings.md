@@ -1,8 +1,6 @@
-### Settings
-
 Goinsta provides access to some settings to customize the behavior. 
 
-**Proxies**
+### Proxies
 
 Goinsta allows you to set a proxy if you want redirect the requests over another IP, or to observe the requests happening. There are two ways to set a proxy, the first is through the environment variables, the second is by calling `insta.SetProxy`.
 
