@@ -95,6 +95,7 @@ err := post.Comment("Absolutely fabulous!")
 err := post.Delete()
 
 // Collect all that thirst
+// Returns a list of all hashtags used in a post caption
 tags := post.Hashtags()
 
 // Fetch list of fanboys
