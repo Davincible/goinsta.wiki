@@ -21,9 +21,9 @@ fmt.Printf(
 
 status := profile.Friendship
 if status.FollowedBy {
-    fmt.Printf("%s is following you ;)\n", user)
+    fmt.Printf("%s is following you ;)\n", user.FullName)
 } else {
-    fmt.Printf("Yikes, not followed by %s\n", user)
+    fmt.Printf("Yikes, not followed by %s\n", user.FullName)
 }
 
 feed := profile.Feed
@@ -36,6 +36,10 @@ highlights := profile.Highlights
 fmt.Printf("%s currently has %d highlights\n", len(highlights))
 
 igtv := profile.IGTV
+if len(igtv.Items) > 0 {
+    fmt.Printf("First IGTV post title is '%s'\n", igtv.Items[0].Title, igtv.Items[0].ViewCount)
+}
+
 ```
 
 The `Profiles` struct has three main methods
