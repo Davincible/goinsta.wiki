@@ -75,6 +75,40 @@ if err := tl.Error(); err != nil && err != ErrNoMore {
 }
 ```
 
+While the Timeline differs slightly from other post feeds, they use the same methods. If you get the feed from a user, it will be a `FeedMedia` instance, containing the following methods:
+
+```go
+// Delete has not been implemented for all items,
+//   as you cannot delete all items.
+func (media *FeedMedia) Delete() error
+
+// Feed pagination will not return an error but a bool
+//   value. If it returns false, you can get the error with this method
+func (media *FeedMedia) Error() error
+
+// Used for pagination
+func (media *FeedMedia) GetNextID() string
+
+// FeedMedia.Items will always append new items to the existing
+//   list. Latest will return only the media fetched on the last call.
+func (media *FeedMedia) Latest() []Item
+
+// Next will paginate the resource if possible. Returns true if successful, 
+//   and false if an error occurred, or if all media have been fetched.
+func (media *FeedMedia) Next(params ...interface{}) bool
+
+// If you want fine control over pagination, not needed for regular use
+func (media *FeedMedia) SetID(id interface{})
+
+// If you want to switch to a different user account
+func (media *FeedMedia) SetInstagram(insta *Instagram)
+
+// For some media items, only partial information will be fetched at first
+//   Sync() will fetch the rest if available. E.g. with highlights, it will only
+//   fetch the highlight groups, but not the media itself.
+func (media *FeedMedia) Sync() error
+```
+
 ### Media
 
 All media items, whether a timeline photo, video, story or IGTV, are all stored in the `Item` struct. This is aimed to a one size fits all solution as much as possible. As such, not all fields will be populated with every media item. You can check which fields are relevant for you by printing out the entire struct `fmt.Printf("%+v\n", item)`, and reading through the struct.
