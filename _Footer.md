@@ -1,0 +1,1 @@
+[Next](https://github.com/Davincible/goinsta/wiki/2.-Timeline,-Media-&-Pagination)
