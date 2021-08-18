@@ -8,6 +8,16 @@ In goinsta, all uploads are done through a single method, the `Instagram.Upload`
 * Story Video Sequence
 * IGTV Video
 
+There are some additional optional attributes that can be used as upload setting.
+
+```go
+// Option flags, set to true disable
+MuteAudio            bool
+DisableComments      bool
+DisableLikeViewCount bool
+DisableSubtitles     bool
+```
+
 ### Photo Post
 The upload method is pretty straightforward. It takes a single argument, an instance of `UploadOptions`, which specifies all settings used for the upload. The primary file ingestion is done through the `File` attribute, which takes any `io.Reader` interface, such as an HTTP response body, or a file descriptor. It can either be an image or a video, and depending on the file type the right upload will be performed automagically.
 
