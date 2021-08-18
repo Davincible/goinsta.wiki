@@ -82,7 +82,7 @@ err := post.SyncLikers()
 // Save it to a secret folder
 // Folders can be created automagically, if file name is "", default name will be used
 // Downloads will always be in the best possible quality
-picPath, vidPath, err := post.Download(folderName, fileName)
+err := post.Download(folderName, fileName)
 ```
 
-For all methods check go doc.
+For all methods check `go doc -all`.
