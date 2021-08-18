@@ -6,7 +6,7 @@ The basic functionality of the discover page has been implemented, but not all f
 
 ### IGTV
 
-IGTV itself stands for a special type of Instagram post. However, there is more to it than just the longer video clips. If a single user has posted IGTV videos, you can find them on their profile, these can be fetched by either calling `insta.VisitProfile(username)` or `user.IGTV()`. IGTV also has a discovery section on its own, however, which contains only IGTV videos, and currently live broadcasts. To find this IGTV Discovery section in the app, you have to first find an IGTV post (hint: #igtv), and click on "Browse IGTV". In goinsta, this has also been implemented:
+IGTV itself stands for a special type of Instagram post. However, there is more to it than just the longer video clips. If a single user has posted IGTV videos, you can find them on their profile, these can be fetched by either calling `insta.VisitProfile(username)` or `user.IGTV()`. IGTV also has a discovery section on its own, however, which contains only IGTV videos, and currently live broadcasts. To find this IGTV Discovery section in the app, you have to first find an IGTV post (hint: #igtv), and click on "Watch IGTV Video" > "Browse IGTV". In goinsta, this has also been implemented:
 
 ```go
 igtv := insta.IGTV
@@ -15,4 +15,31 @@ if !igtv.Next() {
 }
 
 fmt.Println("Found %d IGTV posts\n", len(igtv.Items))
+```
+
+As with the 'regular' discover page, the endpoint does not return the items in a simple list, but in a nested structure which can be found in `insta.IGTV.DestinationItems`. All media posts will be copied over to `insta.IGTV.Items`
+
+If you want to discover broadcasts (account that are currently live), IGTV Discover also provides that feature:
+
+```go
+igtv := insta.IGTV
+result := igtv.Live()
+
+// Type []Broadcast
+broadcasts := result.Broadcasts
+
+// Pick one
+broadcast := broadcasts[0]
+
+// Sync info
+err := broadcast.Info()
+if err != nil {
+    log.Fatal(err)
+}
+
+// Other Broadcast methods
+func (br *Broadcast) GetComments() (*BroadcastComments, error)
+func (br *Broadcast) GetHeartbeat() (*BroadcastHeartbeat, error)
+func (br *Broadcast) GetLikes() (*BroadcastLikes, error)
+
 ```
