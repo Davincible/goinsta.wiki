@@ -117,3 +117,28 @@ item, err := insta.Upload(
     },
 )
 ```
+
+### Story Photo
+
+To upload a story to a photo, the only difference between a regular post upload and a story photo upload, is a single attribute `IsStory`. The caption field will have no effect if set. If the dimensions do not match the story aspect ratio, the center will be cropped out automatically by Instagram. A good guideline is a width of 1080px, and a height of 1920px.
+
+```go
+// Get Random Photo
+resp, err := http.Get("https://picsum.photos/1400/1400")
+if err != nil {
+    log.Fatal(err)
+}
+defer resp.Body.Close()
+
+// Upload Photo
+item, err := insta.Upload(
+    &goinsta.UploadOptions{
+        File:     resp.Body,
+        IsStory:  true,
+    },
+)
+```
+
+### Story Video
+
+Video story uploads are the same as photo story uploads, except from the data contained in the `io.Reader`.
