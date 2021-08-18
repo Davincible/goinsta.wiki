@@ -190,10 +190,11 @@ IGTV Videos do have some extra settings. Namely a title, and whether to display 
 ```go
 item, err := insta.Upload(
     &goinsta.UploadOptions{
-        File:    bytes.NewReader(video),
-        IsIGTV:  true,
-        Title:   "IGTV Videos are so cool",
-        Caption: "What a terrific video! #art",
+        File:        bytes.NewReader(video),
+        Title:       "IGTV Videos are so cool",
+        Caption:     "What a terrific video! #art",
+        IsIGTV:      true,
+        IGTVPreview: true,
     },
 )
 ```
