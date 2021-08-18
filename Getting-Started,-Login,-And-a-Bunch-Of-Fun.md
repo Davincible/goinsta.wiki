@@ -98,4 +98,8 @@ buf, err := insta.ExportAsBytes()
 encoded, err := insta.ExportAsBase64String()
 ```
 
-To subsequently import the config back into goinsta, you can use the `Import` counterpart of the method you used to export. By default, on every import goinsta will make one API call, fetch the user account info. This is useful if your account state changes in between runs (change of bio, name, profile pic etc.). If you want to import without making any API calls that is possible by passing `true` to any import function, this will set the `dontSync` flag to true, and use the account values stored in the config. This works best if you only plan on using an account with goinsta, and not manually. 
+To subsequently import the config back into goinsta, you can use the `Import` counterpart of the method you used to export. By default, on every import goinsta will make one API call, fetch the user account info. This is useful if your account state changes in between runs (change of bio, name, profile pic etc.). If you want to import without making any API calls that is possible by passing `true` to any import function, this will set the `dontSync` flag to true, and use the account values stored in the config. This works best if you only plan on using an account with goinsta, and not manually.
+
+```go
+insta, err := goinsta.Import(filepath)
+```
