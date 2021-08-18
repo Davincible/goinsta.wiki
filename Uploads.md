@@ -70,3 +70,50 @@ item, err := insta.Upload(
 )
 
 ```
+
+### Video Post
+
+Video posts are exactly the same as photo posts, except that the `io.Reader` interface you pass in should contain an mp4 video.
+
+```go
+...
+
+item, err := insta.Upload(
+    &goinsta.UploadOptions{
+        File:     videoFile,
+        Caption:  "awesome! :) #41",
+    },
+)
+```
+
+### Carousel / Album posts
+
+Carousel posts do not user the `File` property, but the `Album` property of the upload options, which instead of a single io reader, is a slice; `[]io.Reader`.
+
+```go
+// Get random photos
+album := []io.Reader{}
+for i := 0; i < 5; i++ {
+    resp, err := http.Get("https://picsum.photos/1400/1400")
+    if err != nil {
+        log.Fatal(err)
+    }
+    bodyBytes, err := io.ReadAll(resp.Body)
+    if err != nil {
+        t.Fatal(err)
+    }
+    if err := resp.Body.Close(); err != nil {
+        t.Fatal(err)
+    }
+    buf := bytes.NewReader(bodyBytes)
+    album = append(album, buf)
+}
+
+// Upload Album
+item, err := insta.Upload(
+    &goinsta.UploadOptions{
+        Album:    album,
+        Caption:  "The best photos I've seen all morning!",
+    },
+)
+```
