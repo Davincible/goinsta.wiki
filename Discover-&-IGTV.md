@@ -1,0 +1,3 @@
+### Discover
+
+Discover is the discover or explore page on the Instagram app. To access the discover page you can use the `insta.Discover` instance. When you call `insta.Login()`, or `insta.OpenApp()`, the first few results on the discover page will be fetched automatically. If you want to fetch (more) results from the discover page, you can call `insta.Discover.Next()`. What is different about the discover page, is that all media items are not listed sequentially, but in sections. Therefore you can find the results of the latest fetch in `insta.Discover.Clusters`, but all media items will be automatically be copied over to `insta.Discover.Items`
