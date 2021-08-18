@@ -110,4 +110,22 @@ err := post.SyncLikers()
 err := post.Download(folderName, fileName)
 ```
 
-For all methods check `go doc -all`.
+Other methods:
+
+```go
+// Fetch the offensiveness score of a comment on a post.
+// No need to call this manually, as item.Commen() will automatically call this 
+//   before posting any comment
+func (item *Item) CommentCheckOffensive(comment string) (*CommentOffensive, error)
+
+// Convert the item.MediaType to a human readable string
+func (item *Item) MediaToString() string
+func (item *Item) PreviewComments() []Comment
+func (item *Item) Save() error
+func (item *Item) SaveTo(c *Collection) error
+func (item *Item) StoryIsCloseFriends() bool
+func (item *Item) SyncLikers() error
+func (item *Item) TopLikers() []string
+func (item *Item) Unsave() error
+
+```
