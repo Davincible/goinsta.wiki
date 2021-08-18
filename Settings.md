@@ -45,7 +45,7 @@ if err != nil {
 
 ### Device
 
-As goinsta utilizes the mobile API, a device is also emulated. To achieve this is uses various identifiers set as fields of the `Instagram` struct. One of these is the `Device` struct, containing fields such as make and model of the phone, and the android version it uses. By default, goinsta emulates a Galaxy S10+, and the settings for an LG G6 have also been provided. You can however emulate any phone you would like. The device only has to be set after the initial creation of the `Instagram` instance, right after calling `goinsta.New(user, pass)`, as the device will be saved in the config, and thus persist through exports.
+As goinsta utilizes the mobile API, a device is also emulated. To achieve this it uses various identifiers set as fields of the `Instagram` struct. One of these is the `Device` struct, containing fields such as the make and model of the phone, and the android version it uses. By default, goinsta emulates a Galaxy S10+, and the settings for an LG G6 have also been provided. You can however emulate any phone you would like. To find the right values, you can look at device specs, or deduce them existing user agents ([example](https://deviceatlas.com/blog/list-of-user-agent-strings)).  The device only has to be set after the initial creation of the `Instagram` instance, right after calling `goinsta.New(user, pass)`, as the device will be saved in the config, and thus persist through exports.
 
 ```go
 insta, err := goinsta.New(user, pass)
