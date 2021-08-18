@@ -7,6 +7,7 @@ Goinsta provides access to some settings to customize the behavior.
 Goinsta allows you to set a proxy if you want redirect the requests over another IP, or to observe the requests happening. Make sure to set the proxy _before_ calling login, as that is when the first requests will be made. Also be careful to set the proxy again after importing a configuration. The config does not store or set proxy settings. Futhermore, it is important to set the `skipSync` flag in the import method, as otherwise it will make a single request without a proxy, and thus leak your real IP. You can always call `insta.Account.Sync()` after import to compensate for that.
 
 ```go
+// Set skip sync to true to prevent requests on import
 insta, err := goinsta.Import(".goinsta", true)
 if err != nil {
     log.Fatal(err)
