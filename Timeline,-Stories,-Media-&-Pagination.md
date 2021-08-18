@@ -91,6 +91,9 @@ err := post.Unlike()
 // Disclose your admiration
 err := post.Comment("Absolutely fabulous!")
 
+// Used for stories & highlights
+err := post.Reply("So cute <3")
+
 // Get rid of that shame
 err := post.Delete()
 
