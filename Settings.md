@@ -4,7 +4,16 @@ Goinsta provides access to some settings to customize the behavior.
 
 **Proxies**
 
-Goinsta allows you to set a proxy if you want redirect the requests over another IP, or to observe the requests happening. Make sure to set the proxy _before_ calling login, as that is when the first requests will be made. Also be careful to set the proxy again after importing a configuration. The config does not store or set proxy settings. Futhermore, it is important to set the `skipSync` flag in the import method, as otherwise it will make a single request without a proxy, and thus leak your real IP. You can always call `insta.Account.Sync()` after import to compensate for that.
+Goinsta allows you to set a proxy if you want redirect the requests over another IP, or to observe the requests happening. There are two ways to set a proxy, the first is through the environment variables, the second is by calling `insta.SetProxy`.
+
+Using environment variables will set the proxy righ at the initialization of the HTTP client. This will ensure all request are made over the proxy.
+
+```bash
+export HTTP_PROXY="http://[user]:[pass]@[proxy_ip]:[proxy_port]/"
+export HTTP_PROXYs="http://[user]:[pass]@[proxy_ip]:[proxy_port]/"
+```
+
+Make sure to set the proxy _before_ calling login, as that is when the first requests will be made. Also be careful to set the proxy again after importing a configuration. The config does not store or set proxy settings. Futhermore, it is important to set the `skipSync` flag in the import method, as otherwise it will make a single request without a proxy, and thus leak your real IP. You can always call `insta.Account.Sync()` after import to compensate for that.
 
 ```go
 // Set skip sync to true to prevent requests on import
