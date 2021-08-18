@@ -42,3 +42,28 @@ if err != nil {
     log.Fatal(err)
 }
 ```
+
+### Device
+
+As goinsta utilizes the mobile API, a device is also emulated. To achieve this is uses various identifiers set as fields of the `Instagram` struct. One of these is the `Device` struct, containing fields such as make and model of the phone, and the android version it uses. By default, goinsta emulates a Galaxy S10+, and the settings for an LG G6 have also been provided. You can however emulate any phone you would like. The device only has to be set after the initial creation of the `Instagram` instance, right after calling `goinsta.New(user, pass)`, as the device will be saved in the config, and thus persist through exports.
+
+```go
+insta, err := goinsta.New(user, pass)
+if err != nil {
+    return err
+}
+
+insta.SetDevice(
+    // Default phone used as example, fill in any legitimate values here
+    goinsta.Device{
+	Manufacturer:     "samsung",
+	Model:            "SM-G975F",
+	CodeName:         "beyond2",
+	AndroidVersion:   30,
+	AndroidRelease:   11,
+	ScreenDpi:        "560dpi",
+	ScreenResolution: "1440x2898",
+	Chipset:          "exynos9820",
+    },
+)
+```
