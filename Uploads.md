@@ -1,4 +1,4 @@
-In goinsta, all uploads are done through a single method, the `Instagram.Upload` provides access to all uploads. Currently, these uploads are supported. If you are missing something please let me know.
+In goinsta, all uploads are done through a single method, the `Instagram.Upload` method provides access to all upload functionality. Currently, these uploads listed below are supported. If you are missing something please let me know. One limitation is that all images have to be jpeg, and all videos have to be mp4 formatted, as there is no format conversion build-in. If you want to do this programmatically, you can achieve this with ffmpeg.
 
 * Photo Post
 * Video Post
@@ -7,3 +7,66 @@ In goinsta, all uploads are done through a single method, the `Instagram.Upload`
 * Story Video
 * Story Video Sequence
 * IGTV Video
+
+### Photo Post
+The upload method is pretty straightforward. It takes a single argument, an instance of `UploadOptions`, which specifies all settings used for the upload. The primary file ingestion is done through the `File` attribute, which takes any `io.Reader` interface, such as an HTTP response body, or a file descriptor. It can either be an image or a video, and depending on the file type the right upload will be performed automagically.
+
+```go
+// Get Random Photo
+resp, err := http.Get("https://picsum.photos/1400/1400")
+if err != nil {
+    log.Fatal(err)
+}
+defer resp.Body.Close()
+
+// Upload Photo
+item, err := insta.Upload(
+    &goinsta.UploadOptions{
+        File:     resp.Body,
+        Caption:  "awesome! :) #41",
+    },
+)
+```
+
+**User & Location Tags**
+
+In regular Instagram posts, you can tag users on arbitrary positions in the photo, and add a location tag. This functionality is supported through the `Location` and `UserTags` attribute of the upload options. The location takes a `Location` instance, and `UserTags` takes a `[]UserTag`. The `UserTag` is comprised of a `User` instance, and an optional `Position: [2]float64`. The position coordinates need to be between 0 and 1, and determine the relative position. If they are not set, a random position will be used. For video posts, the position does not matter and will always be set to (0, 0), regardless. An extra check is added to make sure they are never exactly 0 or 1, as there is some margin. They need to be larger than ~0.012, and smaller than ~0.95.
+
+```go
+// Get Random Photo
+resp, err := http.Get("https://picsum.photos/1400/1400")
+if err != nil {
+    log.Fatal(err)
+}
+defer resp.Body.Close()
+
+// Get Location Instance
+results, err := insta.Searchbar.SearchLocation("New York")
+if err != nil {
+    t.Fatal(err)
+}
+if len(results.Places) == 0 {
+    t.Fatal(errors.New("No search result found"))
+}
+location := results.Places[0].Location
+results.RegisterLocationClick(location)
+
+// Upload Photo
+item, err := insta.Upload(
+    &goinsta.UploadOptions{
+        File:     resp.Body,
+        Caption:  "awesome! :) #41",
+	Location: location.NewPostTag(),
+	UserTags: &[]goinsta.UserTag{
+	    {
+                // Single user tag
+	        User: &goinsta.User{
+    	            ID: insta.Account.ID,
+                    Position: [2]float64{0.5, 0.5},
+	        },
+	    },
+        },
+    },
+)
+
+```
