@@ -43,7 +43,7 @@ if err != nil {
 }
 ```
 
-### Device
+### Device & Unique Identifiers
 
 As goinsta utilizes the mobile API, a device is also emulated. To achieve this it uses various identifiers set as fields of the `Instagram` struct. One of these is the `Device` struct, containing fields such as the make and model of the phone, and the android version it uses. By default, goinsta emulates a Galaxy S10+, and the settings for an LG G6 have also been provided. You can however emulate any phone you would like. To find the right values, you can look at device specs, or deduce them existing user agents ([example](https://deviceatlas.com/blog/list-of-user-agent-strings)).  
 
