@@ -105,4 +105,10 @@ To subsequently import the config back into goinsta, you can use the `Import` co
 insta, err := goinsta.Import(filepath, true)
 ```
 
-The `Instagram.Login` method will call the `Instagram.OpenApp` method to perform a post-login sequence, such as fetching the timeline posts, and unread DM's etc. The import method will not do this. After calling any import method, no media will be stored in the instance. It can be useful to manually call `Instagram.OpenApp` once a day or so, as it will also refresh some cookies. On the runs where you do not call the `OpenApp()` method, you will manually have to call the appropriate methods to fetch the media you need.  
+The `Instagram.Login` method will call the `Instagram.OpenApp` method to perform a post-login sequence, such as fetching the timeline posts, and unread DM's etc. The import method will not do this. After calling any import method, no media will be stored in the instance. It can be useful to manually call `Instagram.OpenApp` once a day or so, as it will also refresh some cookies. On the runs where you do not call the `OpenApp()` method, you will manually have to call the appropriate methods to fetch the media you need.
+
+```go
+...
+
+err := insta.OpenApp()
+```
