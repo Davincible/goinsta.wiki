@@ -13,7 +13,7 @@ result, err := insta.Searchbar.Search("dogs")
 result err := insta.Search("dogs")
 ```
 
-The `SearchResult` is always the return type of any search. It will contain the items searched for, as well as your search history (oof ;), and some extra information, such as whether more results are available. If so, pagination is your friend. The search results are provided in one of 4 fields. Once you found your desired search result, you can let Instagram know by registering the click.
+The `SearchResult` is always the return type of any search. It will contain the items searched for, as well as your search history (ooff), and some extra information, such as whether more results are available. If so, pagination is your friend. The search results are provided in one of 4 fields. Once you found your desired search result, you can let Instagram know by registering the click.
 
 ```go
 sb := insta.Searchbar
