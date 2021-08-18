@@ -1,12 +1,12 @@
 In goinsta, all uploads are done through a single method, the `Instagram.Upload` method provides access to all upload functionality. Currently, these uploads listed below are supported. If you are missing something please let me know. One limitation is that all images have to be jpeg, and all videos have to be mp4 formatted, as there is no format conversion build-in. If you want to do this programmatically, you can achieve this with ffmpeg.
 
-* [Photo Post](https://github.com/Davincible/goinsta/wiki/Uploads/_edit#photo-post)
-* [Video Post](https://github.com/Davincible/goinsta/wiki/Uploads/_edit#video-post)
-* [Carousel/Album Post](https://github.com/Davincible/goinsta/wiki/Uploads/_edit#carousel--album-posts) (supporting mixed photo & video uploads, up to 10 items)
-* [Story Photo](https://github.com/Davincible/goinsta/wiki/Uploads/_edit#story-photo)
-* [Story Video](https://github.com/Davincible/goinsta/wiki/Uploads/_edit#story-video)
-* [Story Video Sequence](https://github.com/Davincible/goinsta/wiki/Uploads/_edit#story-video-sequence)
-* [IGTV Video](https://github.com/Davincible/goinsta/wiki/Uploads/_edit#igtv-video)
+* [Photo Post](https://github.com/Davincible/goinsta/wiki/Uploads/#photo-post)
+* [Video Post](https://github.com/Davincible/goinsta/wiki/Uploads/#video-post)
+* [Carousel/Album Post](https://github.com/Davincible/goinsta/wiki/Uploads/#carousel--album-posts) (supporting mixed photo & video uploads, up to 10 items)
+* [Story Photo](https://github.com/Davincible/goinsta/wiki/Uploads/#story-photo)
+* [Story Video](https://github.com/Davincible/goinsta/wiki/Uploads/#story-video)
+* [Story Video Sequence](https://github.com/Davincible/goinsta/wiki/Uploads/#story-video-sequence)
+* [IGTV Video](https://github.com/Davincible/goinsta/wiki/Uploads/#igtv-video)
 
 There are some additional optional attributes that can be used as upload setting.
 
