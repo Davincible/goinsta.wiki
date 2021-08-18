@@ -26,7 +26,7 @@ live := insta.Timeline.Tray.Broadcasts
 live := insta.Timeline.Broadcasts()
 ```
 
-While fetching more posts of the current feed will be discussed below, you can also check for new posts. In the app, this is called the `pull_to_refresh` (pulling up on the timeline), which will show you a new or updated timeline. 
+While fetching more posts of the current feed will be discussed below in the pagination section, you can also check for new posts. In the app, this is called the `pull_to_refresh` (pulling up on the timeline), which will show you a new or updated timeline. 
 
 ```go
 ...
