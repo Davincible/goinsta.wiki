@@ -73,7 +73,7 @@ item, err := insta.Upload(
 
 ### Video Post
 
-Video posts are exactly the same as photo posts, except that the `io.Reader` interface you pass in should contain an mp4 video.
+Video posts are exactly the same as photo posts, except that the `io.Reader` interface you pass in should contain an mp4 video. Video posts also respect the location and user tag attributes, as described above.
 
 ```go
 ...
@@ -88,7 +88,7 @@ item, err := insta.Upload(
 
 ### Carousel / Album posts
 
-Carousel posts do not user the `File` property, but the `Album` property of the upload options, which instead of a single io reader, is a slice; `[]io.Reader`.
+Carousel posts do not user the `File` property, but the `Album` property of the upload options, which instead of a single io reader, is a slice; `[]io.Reader`. Carousel posts also respect the location and user tag attributes, as described above. If you provide one user tag, it will be used for all posts. If you want to set the tags per post, an equal amount of user tags need to be provided, they can be left empty to not use any tags in a specific post.
 
 ```go
 // Get random photos
